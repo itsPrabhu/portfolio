@@ -69,22 +69,3 @@
     scroll-behavior: auto;
   }
 }
-
-@media print {
-  body * {
-    visibility: hidden;
-  }
-  #printable-resume,
-  #printable-resume * {
-    visibility: visible;
-  }
-  #printable-resume {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    background: #ffffff !important;
-    color: #0f172a !important;
-    padding: 1.5rem !important;
-  }
-}

@@ -1,13 +1,26 @@
 import { useState } from 'react';
-import { ArrowDownRight, FileText, Terminal } from 'lucide-react';
+import { ArrowDownRight, Download, Terminal } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { downloadResumePdf } from '../utils/downloadResume';
 
-interface HeroProps {
-  onOpenResume: () => void;
-}
-
-export function Hero({ onOpenResume }: HeroProps) {
+export function Hero() {
   const [imageError, setImageError] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState('');
+
+  const handleDownloadResume = async () => {
+    setDownloading(true);
+    setDownloadError('');
+    try {
+      await downloadResumePdf();
+    } catch (err) {
+      setDownloadError(
+        err instanceof Error ? err.message : 'Unable to download resume. Please try again.'
+      );
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   return (
     <section
@@ -58,13 +71,20 @@ export function Hero({ onOpenResume }: HeroProps) {
 
                 <button
                   type="button"
-                  onClick={onOpenResume}
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-400/20 bg-[#0B1224] px-5 py-3 text-sm font-semibold text-slate-100 transition-colors duration-150 hover:border-[#A78BFA]/50 hover:bg-[#101A33] whitespace-nowrap shrink-0 cursor-pointer"
+                  onClick={handleDownloadResume}
+                  disabled={downloading}
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-400/20 bg-[#0B1224] px-5 py-3 text-sm font-semibold text-slate-100 transition-colors duration-150 hover:border-[#A78BFA]/50 hover:bg-[#101A33] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <FileText className="h-4 w-4 text-[#A78BFA]" aria-hidden="true" />
-                  <span>View Resume</span>
+                  <Download className="h-4 w-4 text-[#A78BFA]" aria-hidden="true" />
+                  <span>{downloading ? 'Downloading...' : 'Download My Resume'}</span>
                 </button>
               </div>
+
+              {downloadError && (
+                <p role="alert" className="mt-3 text-xs font-medium text-rose-400">
+                  {downloadError}
+                </p>
+              )}
             </div>
 
             {/* Quiet direct contact & education line */}
@@ -89,16 +109,16 @@ export function Hero({ onOpenResume }: HeroProps) {
             </div>
           </div>
 
-          {/* Right Column: Matching-height Editorial Visual Container */}
+          {/* Right Column: Matching-height Profile Portrait Container */}
           <div className="lg:col-span-5">
-            <div className="relative h-full min-h-[320px] overflow-hidden rounded-2xl border border-slate-400/15 bg-[#0B1224]">
+            <div className="relative h-full min-h-[340px] max-h-[520px] overflow-hidden rounded-2xl border border-slate-400/15 bg-[#0B1224]">
               {!imageError ? (
                 <img
                   src={PROFILE.heroImage}
-                  alt="Software engineer working at a dark navy studio workstation with electric blue display lighting"
+                  alt="Professional portrait photograph of Prabhuram B"
                   referrerPolicy="no-referrer"
                   onError={() => setImageError(true)}
-                  className="h-full w-full object-cover object-center lg:h-full"
+                  className="h-full w-full object-cover object-top lg:h-full"
                 />
               ) : (
                 <div className="flex h-full min-h-[320px] flex-col items-center justify-center bg-gradient-to-br from-[#0B1224] via-[#131B3A] to-[#1E143B] p-8 text-center">

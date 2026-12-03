@@ -1,16 +1,29 @@
 import { useState } from 'react';
-import { FileText } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { PROFILE, SKILL_GROUPS } from '../data/portfolioData';
+import { downloadResumePdf } from '../utils/downloadResume';
 
-interface AboutSkillsSectionProps {
-  onOpenResume: () => void;
-}
-
-export function AboutSkillsSection({ onOpenResume }: AboutSkillsSectionProps) {
+export function AboutSkillsSection() {
   const [activeGroupId, setActiveGroupId] = useState(SKILL_GROUPS[0].id);
+  const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState('');
 
   const activeGroup =
     SKILL_GROUPS.find((group) => group.id === activeGroupId) ?? SKILL_GROUPS[0];
+
+  const handleDownloadResume = async () => {
+    setDownloading(true);
+    setDownloadError('');
+    try {
+      await downloadResumePdf();
+    } catch (err) {
+      setDownloadError(
+        err instanceof Error ? err.message : 'Unable to download resume. Please try again.'
+      );
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   return (
     <>
@@ -45,13 +58,20 @@ export function AboutSkillsSection({ onOpenResume }: AboutSkillsSectionProps) {
                 </div>
                 <button
                   type="button"
-                  onClick={onOpenResume}
-                  className="ml-auto inline-flex items-center gap-2 rounded-lg border border-slate-400/20 bg-[#0B1224] px-4 py-2 text-xs font-semibold text-slate-100 transition-colors hover:border-[#2E86FF]/50 hover:text-white cursor-pointer whitespace-nowrap shrink-0"
+                  onClick={handleDownloadResume}
+                  disabled={downloading}
+                  className="ml-auto inline-flex items-center gap-2 rounded-lg border border-slate-400/20 bg-[#0B1224] px-4 py-2 text-xs font-semibold text-slate-100 transition-colors hover:border-[#2E86FF]/50 hover:text-white disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <FileText className="h-3.5 w-3.5 text-[#5CA2FF]" aria-hidden="true" />
-                  <span>Full Resume</span>
+                  <Download className="h-3.5 w-3.5 text-[#5CA2FF]" aria-hidden="true" />
+                  <span>{downloading ? 'Downloading...' : 'Download My Resume'}</span>
                 </button>
               </div>
+
+              {downloadError && (
+                <p role="alert" className="mt-3 text-xs font-medium text-rose-400">
+                  {downloadError}
+                </p>
+              )}
             </div>
 
             {/* Education & Developer Profiles */}

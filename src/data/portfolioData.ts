@@ -67,7 +67,7 @@ export const PROFILE = {
     cgpa: '8.9'
   },
   languages: ['English', 'Tamil', 'Kannada'],
-  heroImage: '/src/assets/images/hero_studio_workspace_1796230745250.jpg',
+  heroImage: '/assets/aistudio/prabhu_image_proffsnl_d02b1b6e.jpeg',
   heroCaption: 'Prabhuram B · Computer Science & Engineering · Salem, Tamil Nadu',
   headline: 'Computer Science student building practical full-stack and AI web applications.',
   lead: 'BE Computer Science and Engineering student at Knowledge Institute of Technology (CGPA 8.9), focused on full-stack web development, PostgreSQL-backed systems, and applied machine learning.',
@@ -107,8 +107,8 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: 'AI / NLP · Full-Stack',
     filters: ['Full-Stack', 'AI & NLP'],
     featured: true,
-    image: '/src/assets/images/project_cloud_analytics_1796230773019.jpg',
-    imageAlt: 'Dark monitor presenting network analytics visuals in electric blue and royal violet',
+    image: '/assets/project-social-media-analytics.jpg',
+    imageAlt: 'Concept illustration of a futuristic dark navy analytics dashboard with electric blue and purple sentiment trend curves and social network nodes',
     stack: ['React', 'Node.js', 'Express', 'PostgreSQL', 'AI/NLP'],
     summary:
       'A full-stack analytics application built with React, Node.js, Express, PostgreSQL, and AI/NLP to process social media posts and comments, classify sentiment, and visualize trends through responsive dashboards.',
@@ -128,8 +128,8 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Scholarship discovery, deadline tracking, and automated source and deadline-change monitoring',
     categoryLabel: 'Python · Full-Stack',
     filters: ['Full-Stack', 'Python & Docker'],
-    image: '/src/assets/images/project_neural_search_1796230851797.jpg',
-    imageAlt: 'Interconnected sapphire-blue and violet polyhedra symbolizing structured scholarship discovery',
+    image: '/assets/project-scholartrack.jpg',
+    imageAlt: 'Concept illustration of scholarship cards, academic cap emblem, and an electric blue and purple deadline calendar grid',
     stack: ['React', 'TypeScript', 'FastAPI', 'Python', 'PostgreSQL', 'Docker'],
     summary:
       'A scholarship discovery and tracking platform engineered with React, TypeScript, FastAPI, Python, PostgreSQL, and Docker to help students discover opportunities and stay alerted to deadline changes.',
@@ -149,8 +149,8 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Multi-level institutional OD approval workflow with certificate uploads, tracking, and reports',
     categoryLabel: 'Full-Stack Workflow',
     filters: ['Full-Stack'],
-    image: '/src/assets/images/project_design_system_1796230769530.jpg',
-    imageAlt: 'Structured dark drafting grid with cobalt blue and violet acrylic plates representing institutional workflow layers',
+    image: '/assets/project-smart-od-workflow.jpg',
+    imageAlt: 'Concept illustration of a four-stage Student, Mentor, Class Advisor, and HOD approval workflow in dark navy, blue, and purple',
     stack: ['React', 'Node.js', 'Express', 'PostgreSQL'],
     summary:
       'An academic On-Duty (OD) management platform built with React, Node.js, Express, and PostgreSQL streamlining student requests through sequential faculty approvals, achievement records, and reporting.',

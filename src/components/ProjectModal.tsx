@@ -64,7 +64,7 @@ export function ProjectModal({ project, onClose, onSelectProject }: ProjectModal
           </button>
         </div>
 
-        {/* High-Resolution Visual Showcase */}
+        {/* High-Resolution Concept Illustration */}
         <div className="aspect-[16/9] w-full overflow-hidden bg-[#101A33]">
           {!imgFailed ? (
             <img
@@ -83,6 +83,9 @@ export function ProjectModal({ project, onClose, onSelectProject }: ProjectModal
               <p className="mt-1 text-sm text-slate-300">{project.subtitle}</p>
             </div>
           )}
+        </div>
+        <div className="border-b border-slate-400/12 bg-[#060B18]/70 px-6 py-2.5 text-xs text-[#94A3B8]">
+          Concept illustration · Visual overview of system architecture and workflow
         </div>
 
         {/* Project Details Content */}

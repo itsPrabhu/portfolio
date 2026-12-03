@@ -8,7 +8,6 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
-import { ResumeModal } from './components/ResumeModal';
 import type { ProjectItem } from './data/portfolioData';
 
 const SECTION_IDS = ['about', 'projects', 'skills', 'experience', 'contact'];
@@ -16,7 +15,6 @@ const SECTION_IDS = ['about', 'projects', 'skills', 'experience', 'contact'];
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [resumeOpen, setResumeOpen] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -48,23 +46,21 @@ export default function App() {
       <Navbar activeSection={activeSection} />
 
       <main>
-        <Hero onOpenResume={() => setResumeOpen(true)} />
+        <Hero />
         <EditorialMarquee />
         <ProjectsSection onSelectProject={setSelectedProject} />
-        <AboutSkillsSection onOpenResume={() => setResumeOpen(true)} />
+        <AboutSkillsSection />
         <ExperienceSection />
         <ContactSection />
       </main>
 
-      <Footer onOpenResume={() => setResumeOpen(true)} />
+      <Footer />
 
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
         onSelectProject={setSelectedProject}
       />
-
-      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 }
