@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@property --hero-ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  color: #0f172a;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+a {
+  text-decoration: none;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.035) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse at 52% 44%, #000 5%, transparent 76%);
+  opacity: 0.8;
+}
+
+.hero-orb {
+  filter: blur(58px);
+  opacity: 0.48;
+  will-change: transform;
+}
+
+.hero-orb-one {
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.22),
+    rgba(147, 197, 253, 0.14) 45%,
+    transparent 74%
+  );
+  animation: orb-drift-one 24s ease-in-out infinite alternate;
+}
+
+.hero-orb-two {
+  background: radial-gradient(
+    circle,
+    rgba(96, 165, 250, 0.16),
+    rgba(219, 234, 254, 0.18) 46%,
+    transparent 74%
+  );
+  animation: orb-drift-two 30s ease-in-out infinite alternate;
+}
+
+.hero-photo-ring {
+  --hero-ring-angle: 0deg;
+  background: conic-gradient(
+    from var(--hero-ring-angle),
+    rgba(37, 99, 235, 0.2),
+    rgba(96, 165, 250, 0.92),
+    rgba(191, 219, 254, 0.18),
+    rgba(37, 99, 235, 0.74),
+    rgba(37, 99, 235, 0.2)
+  );
+  filter: blur(7px);
+  opacity: 0.84;
+  animation: hero-ring-spin 14s linear infinite;
+}
+
+.hero-name-gradient {
+  display: inline-block;
+  background-image: linear-gradient(
+    90deg,
+    #2563eb 0%,
+    #7c3aed 8.333%,
+    #0891b2 16.667%,
+    #db2777 25%,
+    #2563eb 33.333%,
+    #7c3aed 41.667%,
+    #0891b2 50%,
+    #db2777 58.333%,
+    #2563eb 66.667%,
+    #7c3aed 75%,
+    #0891b2 83.333%,
+    #db2777 91.667%,
+    #2563eb 100%
+  );
+  background-size: 300% 100%;
+  background-position: 0% 50%;
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: hero-name-gradient 10s linear infinite;
+}
+
+.hero-scroll-line span {
+  animation: scroll-line 1.8s ease-in-out infinite;
+}
+
+.contact-glow {
+  animation: contact-glow-drift 17s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.timeline-node::before {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  animation: node-glow 3.8s ease-in-out infinite;
+}
+
+.project-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.project-card::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: 1px solid rgba(59, 130, 246, 0.42);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 24px rgba(37, 99, 235, 0.08),
+    0 0 24px rgba(37, 99, 235, 0.12);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+
+.project-card:hover::after,
+.project-card:focus-within::after {
+  opacity: 1;
+}
+
+@keyframes hero-ring-spin {
+  to {
+    --hero-ring-angle: 360deg;
+  }
+}
+
+@keyframes orb-drift-one {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.96);
+  }
+  to {
+    transform: translate3d(-34px, 24px, 0) scale(1.04);
+  }
+}
+
+@keyframes hero-name-gradient {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes orb-drift-two {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(30px, -20px, 0) scale(0.96);
+  }
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-110%);
+  }
+  65%,
+  100% {
+    transform: translateY(220%);
+  }
+}
+
+@keyframes contact-glow-drift {
+  from {
+    transform: translate3d(-12px, 10px, 0) scale(0.98);
+  }
+  to {
+    transform: translate3d(20px, -14px, 0) scale(1.03);
+  }
+}
+
+@keyframes node-glow {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.68;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  width: max-content;
+  animation: marquee 38s linear infinite;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee {
+    animation: none;
+    transform: none;
+  }
+
+  .hero-orb,
+  .hero-photo-ring,
+  .hero-scroll-line span,
+  .contact-glow,
+  .timeline-node::before {
+    animation: none;
+    will-change: auto;
+  }
+
+  .group:hover img {
+    transform: none !important;
+  }
+
+  .project-card::after {
+    transition: none;
+  }
+
+  .hero-name-gradient {
+    background-position: 50% 50%;
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-grid {
+    background-size: 72px 72px;
+  }
+  .hero-orb {
+    filter: blur(72px);
+    opacity: 0.34;
+  }
+  .hero-orb-two {
+    display: none;
+  }
+  .hero-photo-ring {
+    animation-duration: 22s;
+    opacity: 0.64;
+  }
+  .timeline-node::before {
+    animation: none;
+  }
+  .contact-glow {
+    animation: none;
+    will-change: auto;
+  }
+}
