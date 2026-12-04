@@ -1,24 +1,26 @@
-import type { PointerEvent, ReactNode } from 'react';
+import { useState, type PointerEvent, type ReactNode } from 'react';
 import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, MapPin } from 'lucide-react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type Variants } from 'motion/react';
 import { CountUp } from './CountUp';
 import { PROFILE } from '../data/portfolioData';
+import { downloadResumePdf } from '../utils/downloadResume';
 
-interface MagneticLinkProps {
-  href: string;
+interface MagneticActionProps {
+  href?: string;
+  onClick?: () => void;
   className: string;
   children: ReactNode;
-  download?: string;
+  disabled?: boolean;
 }
 
-function MagneticLink({ href, className, children, download }: MagneticLinkProps) {
+function MagneticAction({ href, onClick, className, children, disabled }: MagneticActionProps) {
   const prefersReducedMotion = useReducedMotion();
   const targetX = useMotionValue(0);
   const targetY = useMotionValue(0);
   const x = useSpring(targetX, { stiffness: 180, damping: 18, mass: 0.5 });
   const y = useSpring(targetY, { stiffness: 180, damping: 18, mass: 0.5 });
 
-  const handlePointerMove = (event: PointerEvent<HTMLAnchorElement>) => {
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
     if (prefersReducedMotion || event.pointerType !== 'mouse') return;
     const bounds = event.currentTarget.getBoundingClientRect();
     targetX.set((event.clientX - bounds.left - bounds.width / 2) * 0.12);
@@ -30,21 +32,38 @@ function MagneticLink({ href, className, children, download }: MagneticLinkProps
     targetY.set(0);
   };
 
+  if (href) {
+    return (
+      <motion.a
+        href={href}
+        style={{ x: prefersReducedMotion ? 0 : x, y: prefersReducedMotion ? 0 : y }}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={reset}
+        className={className}
+      >
+        {children}
+      </motion.a>
+    );
+  }
+
   return (
-    <motion.a
-      href={href}
-      download={download}
+    <motion.button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
       style={{ x: prefersReducedMotion ? 0 : x, y: prefersReducedMotion ? 0 : y }}
       onPointerMove={handlePointerMove}
       onPointerLeave={reset}
       className={className}
     >
       {children}
-    </motion.a>
+    </motion.button>
   );
 }
 
 export function Hero() {
+  const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState('');
   const prefersReducedMotion = useReducedMotion();
   const pointerX = useMotionValue(-1000);
   const pointerY = useMotionValue(-1000);
@@ -82,6 +101,20 @@ export function Hero() {
     if (event.pointerType === 'mouse') {
       pointerX.set(-1000);
       pointerY.set(-1000);
+    }
+  };
+
+  const handleDownloadResume = async () => {
+    setDownloading(true);
+    setDownloadError('');
+    try {
+      await downloadResumePdf();
+    } catch (err) {
+      setDownloadError(
+        err instanceof Error ? err.message : 'Unable to download resume. Please try again.'
+      );
+    } finally {
+      setDownloading(false);
     }
   };
 
@@ -142,22 +175,28 @@ export function Hero() {
           </motion.div>
 
           <motion.div variants={entrance} className="mt-8 flex flex-wrap gap-3">
-            <MagneticLink
+            <MagneticAction
               href="#projects"
-              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgba(37,99,235,0.65)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] hover:shadow-[0_14px_28px_-10px_rgba(37,99,235,0.7)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"
+              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgba(37,99,235,0.65)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] hover:shadow-[0_14px_28px_-10px_rgba(37,99,235,0.7)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 cursor-pointer"
             >
               Explore My Work
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-            </MagneticLink>
-            <MagneticLink
-              href="/assets/Prabhuram_B_Resume.pdf"
-              download="Prabhuram_B_Resume.pdf"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/70 hover:text-[#1D4ED8] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+            </MagneticAction>
+            <MagneticAction
+              onClick={handleDownloadResume}
+              disabled={downloading}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/70 hover:text-[#1D4ED8] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 cursor-pointer"
             >
               <Download className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
-              Download Resume
-            </MagneticLink>
+              <span>{downloading ? 'Downloading...' : 'Download Resume'}</span>
+            </MagneticAction>
           </motion.div>
+
+          {downloadError && (
+            <p role="alert" className="mt-3 text-xs font-medium text-rose-600">
+              {downloadError}
+            </p>
+          )}
 
           <motion.div variants={entrance} className="mt-7 flex items-center gap-3">
             <span className="mr-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#94A3B8]">Connect</span>
